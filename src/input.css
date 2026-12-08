@@ -1,0 +1,21 @@
+/*
+  Fonte do Tailwind CSS (v4).
+  Este arquivo é compilado para css/tailwind.css.
+  Aqui ficam os tokens da identidade visual $INCRO.
+*/
+@import "tailwindcss";
+
+@theme {
+  --color-grafite: #232323;
+  --color-grafite-2: #2f2f2f;
+  --color-papel: #f4f4f1;
+  --color-tinta: #1d1d1d;
+  --color-cinza: #6b6b66;
+  --color-cinza-claro: #b9b9b2;
+  --color-linha: #e7e7e2;
+  --color-menta: #00c49a;
+  --color-menta-escuro: #00876a;
+  --color-menta-fundo: #dcf5ec;
+
+  --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}

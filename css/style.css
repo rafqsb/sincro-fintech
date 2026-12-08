@@ -1,0 +1,183 @@
+/* =========================================================
+   $INCRO — estilos próprios
+   Complementa o Tailwind (css/tailwind.css) com os componentes
+   que se repetem: cartões, menu, botões, selos, gráfico e tabela.
+   ========================================================= */
+
+:root {
+  --grafite: #232323;
+  --grafite-2: #2f2f2f;
+  --papel: #f4f4f1;
+  --linha: #e7e7e2;
+  --cinza: #6b6b66;
+  --menta: #00c49a;
+  --menta-escuro: #00876a;
+  --menta-fundo: #dcf5ec;
+  --raio: 14px;
+}
+
+/* Números alinhados (valores em reais) */
+.valor { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* Logo: o "$" ganha destaque */
+.logo { letter-spacing: -0.03em; }
+
+/* ---------- Cartões ---------- */
+.cartao {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+.cartao-escuro {
+  background: var(--grafite);
+  color: #fff;
+  border-radius: var(--raio);
+}
+
+/* ---------- Menu ---------- */
+.item-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  color: var(--menta);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.item-menu:hover { background: rgba(255, 255, 255, 0.05); }
+.item-ativo { background: var(--grafite-2); font-weight: 700; }
+.item-menu:focus-visible { outline: 2px solid var(--menta); outline-offset: 2px; }
+
+.icone {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Barra de rolagem discreta do menu no celular */
+.menu-rolagem { scrollbar-width: none; }
+.menu-rolagem::-webkit-scrollbar { display: none; }
+
+/* ---------- Botões e links ---------- */
+.botao-primario,
+.botao-secundario {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.botao-primario {
+  background: var(--menta);
+  color: var(--grafite);
+  padding: 0.95rem 1.25rem;
+}
+.botao-primario:hover { background: #12d6ab; transform: translateY(-1px); }
+
+.botao-secundario {
+  background: var(--grafite);
+  color: #fff;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.9rem;
+}
+.botao-secundario:hover { background: #000; }
+
+.link-menta { color: var(--menta-escuro); }
+.link-menta:hover { text-decoration: underline; }
+
+/* ---------- Selos de status ---------- */
+.selo {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.selo-sucesso { background: var(--menta-fundo); color: var(--menta-escuro); }
+.selo-neutro  { background: #ececE8; color: #5a5a55; }
+.selo-alerta  { background: #fff1d6; color: #8a5a00; }
+
+/* ---------- Gráfico de barras (sem JavaScript) ---------- */
+.grafico { height: 230px; }
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+.barra {
+  width: 100%;
+  max-width: 88px;
+  background: var(--menta);
+  border-radius: 6px 6px 2px 2px;
+  min-height: 8px;
+}
+.barra-confirmada { background: var(--menta-escuro); }
+.rotulo-barra { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.45rem; white-space: nowrap; }
+.data-barra   { font-size: 0.8rem; color: var(--cinza); margin-top: 0.6rem; }
+
+.legenda {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ---------- Tabela ---------- */
+.tabela th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--cinza);
+  font-size: 0.8rem;
+  padding: 0.8rem 0.5rem;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+.tabela th.text-right { text-align: right; }
+.tabela td {
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--linha);
+}
+.tabela tbody tr:last-child td { border-bottom: 0; }
+.tabela tbody tr:hover { background: #fafaf8; }
+
+/* Celular: cada linha da tabela vira um cartão */
+@media (max-width: 640px) {
+  .grafico { height: 190px; }
+  .rotulo-barra { font-size: 0.65rem; }
+
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+  .tabela tr {
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .tabela tbody tr:last-child td { border-bottom: 1px solid var(--linha); }
+  .tabela td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    text-align: right;
+  }
+  .tabela tr td:last-child { border-bottom: 0; }
+  .tabela td::before {
+    content: attr(data-rotulo);
+    color: var(--cinza);
+    font-weight: 500;
+    text-align: left;
+  }
+}
