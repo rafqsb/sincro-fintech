@@ -34,21 +34,19 @@ img/favicon.svg     → ícone da aba
 
 ## Testes
 
-A cada push, o GitHub Actions roda dois testes (aba **Actions** do repositório):
+Dois testes conferem os critérios da atividade:
 
 | Teste | O que confere | Critério da atividade |
 |---|---|---|
 | `tests/check_estrutura.py` | arquivos referenciados existem; sem `<style>`, `style=""` ou `<script>` no HTML; classes do Tailwind compiladas | Funcionamento, separação HTML/CSS, Tailwind |
 | `tests/responsivo.mjs` | abre o `index.html` num navegador real em 1440px e 390px: sem arquivo faltando, sem erro, sem rolagem lateral, menu e tabela mudando de forma | Funcionamento e responsividade |
 
-Os prints de desktop e celular ficam salvos em cada execução (artefato **prints**).
-
-Para rodar no seu computador:
+Como rodar:
 
 ```bash
 python tests/check_estrutura.py      # só precisa de Python
 npm install && npx playwright install chromium
-npm test                             # precisa de Node.js
+npm test                             # precisa de Node.js; salva prints em tests/prints/
 ```
 
 ## Recompilar o Tailwind (opcional)
